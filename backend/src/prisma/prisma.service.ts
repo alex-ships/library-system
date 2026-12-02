@@ -1,10 +1,20 @@
-import { Injectable, OnModuleDestroy, OnModuleInit } from '@nestjs/common';
+import { Injectable, Logger, OnModuleDestroy, OnModuleInit } from '@nestjs/common';
 import { PrismaClient } from '@prisma/client';
 
 @Injectable()
 export class PrismaService extends PrismaClient implements OnModuleInit, OnModuleDestroy {
+  private readonly logger = new Logger(PrismaService.name);
+
   async onModuleInit() {
-    await this.$connect();
+    if (!process.env.DATABASE_URL) {
+      this.logger.warn('DATABASE_URL is not set; skipping eager Prisma connection.');
+      return;
+    }
+    try {
+      await this.$connect();
+    } catch (error) {
+      this.logger.error('Failed to connect to database during module init', error);
+    }
   }
 
   async onModuleDestroy() {
