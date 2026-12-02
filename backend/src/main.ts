@@ -12,6 +12,7 @@ async function bootstrap() {
   app.useBodyParser('urlencoded', { limit: '10mb', extended: true });
   app.enableCors({ origin: ['http://localhost:5173', 'http://localhost:5174'] });
   app.useGlobalPipes(new ValidationPipe({ whitelist: true, transform: true }));
+  app.setGlobalPrefix('api');
   await app.listen(process.env.PORT ?? 3000);
 }
 void bootstrap();
