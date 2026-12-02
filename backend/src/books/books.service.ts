@@ -1,16 +1,21 @@
 import { ConflictException, Injectable, NotFoundException, BadRequestException } from '@nestjs/common';
-import { Prisma } from '@prisma/client';
-import { PrismaService } from '../prisma/prisma.service';
-import { CreateBookDto } from './dto/create-book.dto';
-import { ListBooksDto } from './dto/list-books.dto';
-import { UpdateBookDto } from './dto/update-book.dto';
+import * as prismaNamespace from '@prisma/client';
+import type { Prisma as PrismaTypes } from '@prisma/client';
+import { PrismaService } from '../prisma/prisma.service.js';
+import { CreateBookDto } from './dto/create-book.dto.js';
+import { ListBooksDto } from './dto/list-books.dto.js';
+import { UpdateBookDto } from './dto/update-book.dto.js';
+
+const Prisma = (
+  (prismaNamespace as unknown as { default?: typeof prismaNamespace }).default ?? prismaNamespace
+).Prisma as typeof PrismaTypes;
 
 @Injectable()
 export class BooksService {
   constructor(private readonly prisma: PrismaService) {}
 
   findAll(query: ListBooksDto) {
-    const where: Prisma.BookWhereInput = {
+    const where: PrismaTypes.BookWhereInput = {
       ...(query.search ? { OR: [
         { title: { contains: query.search, mode: 'insensitive' } },
         { author: { contains: query.search, mode: 'insensitive' } },

@@ -1,5 +1,5 @@
 import { Controller, Get } from '@nestjs/common';
-import { GenresService } from './genres.service';
+import { GenresService } from './genres.service.js';
 
 @Controller('genres')
 export class GenresController {

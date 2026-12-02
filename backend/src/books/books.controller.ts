@@ -1,8 +1,8 @@
 import { Body, Controller, Delete, Get, Param, ParseIntPipe, Patch, Post, Query } from '@nestjs/common';
-import { BooksService } from './books.service';
-import { CreateBookDto } from './dto/create-book.dto';
-import { ListBooksDto } from './dto/list-books.dto';
-import { UpdateBookDto } from './dto/update-book.dto';
+import { BooksService } from './books.service.js';
+import { CreateBookDto } from './dto/create-book.dto.js';
+import { ListBooksDto } from './dto/list-books.dto.js';
+import { UpdateBookDto } from './dto/update-book.dto.js';
 
 @Controller('books')
 export class BooksController {
